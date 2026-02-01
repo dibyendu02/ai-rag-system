@@ -4,9 +4,11 @@ const store = [];
 
 export function addEmbedding({ text, embedding }) {
   store.push({ text, embedding });
+  console.log("Stored embedding. Total vectors:", store.length);
 }
 
 export function similaritySearch(queryEmbedding, topK = 3) {
+    console.log("Vector store size:", store.length);
   return store
     .map(item => ({
       text: item.text,
