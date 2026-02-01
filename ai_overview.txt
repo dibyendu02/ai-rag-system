@@ -1,0 +1,15 @@
+Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are designed to think and act like humans. These systems can perform tasks such as learning, reasoning, problem-solving, perception, and language understanding.
+
+AI can be broadly categorized into narrow AI and general AI. Narrow AI is designed to perform a specific task, such as facial recognition, recommendation systems, or language translation. General AI, which does not yet exist, would have the ability to understand, learn, and apply intelligence across a wide range of tasks similarly to a human.
+
+Machine Learning (ML) is a subset of AI that focuses on enabling systems to learn from data without being explicitly programmed. Common machine learning techniques include supervised learning, unsupervised learning, and reinforcement learning. These methods are widely used in applications such as fraud detection, spam filtering, and predictive analytics.
+
+Deep Learning is a subset of machine learning that uses neural networks with many layers (deep neural networks). It has been particularly successful in areas such as image recognition, speech recognition, and natural language processing. Models like convolutional neural networks (CNNs) and transformers are popular deep learning architectures.
+
+Natural Language Processing (NLP) is a field of AI focused on enabling machines to understand, interpret, and generate human language. NLP techniques are used in chatbots, sentiment analysis, document summarization, and question-answering systems.
+
+Modern AI systems are often deployed as part of larger software pipelines. These pipelines include data ingestion, preprocessing, model inference, post-processing, and monitoring. In production environments, AI systems must be designed with considerations for latency, cost, scalability, and safety.
+
+One common approach to improving AI reliability is Retrieval-Augmented Generation (RAG). RAG systems retrieve relevant documents from a knowledge base using vector similarity search and then use that retrieved context to guide language model generation. This helps reduce hallucinations and improves factual accuracy.
+
+AI systems also introduce new challenges related to ethics, bias, and privacy. Responsible AI practices include ensuring transparency, protecting user data, and avoiding harmful or misleading outputs. As AI adoption grows, these considerations become increasingly important in real-world applications.
