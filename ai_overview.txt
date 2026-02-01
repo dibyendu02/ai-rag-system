@@ -1,15 +1,11 @@
-Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are designed to think and act like humans. These systems can perform tasks such as learning, reasoning, problem-solving, perception, and language understanding.
+Mental health refers to a person’s emotional, psychological, and social well-being. It affects how individuals think, feel, act, and handle stress. Common mental health challenges include stress, anxiety, and low mood, which many people experience at different points in life.
 
-AI can be broadly categorized into narrow AI and general AI. Narrow AI is designed to perform a specific task, such as facial recognition, recommendation systems, or language translation. General AI, which does not yet exist, would have the ability to understand, learn, and apply intelligence across a wide range of tasks similarly to a human.
+Stress is a natural response to challenging situations and can be triggered by work pressure, financial concerns, or personal relationships. Short-term stress can be manageable, but long-term or chronic stress may negatively affect sleep, concentration, and overall well-being.
 
-Machine Learning (ML) is a subset of AI that focuses on enabling systems to learn from data without being explicitly programmed. Common machine learning techniques include supervised learning, unsupervised learning, and reinforcement learning. These methods are widely used in applications such as fraud detection, spam filtering, and predictive analytics.
+Anxiety involves persistent feelings of worry, nervousness, or fear that may interfere with daily activities. Symptoms of anxiety can include restlessness, rapid heartbeat, difficulty concentrating, and muscle tension. Occasional anxiety is normal, but persistent anxiety may require professional support.
 
-Deep Learning is a subset of machine learning that uses neural networks with many layers (deep neural networks). It has been particularly successful in areas such as image recognition, speech recognition, and natural language processing. Models like convolutional neural networks (CNNs) and transformers are popular deep learning architectures.
+Low mood or sadness can occur due to life events such as loss, failure, or disappointment. While temporary sadness is common, prolonged low mood may affect motivation, energy levels, and interest in daily activities.
 
-Natural Language Processing (NLP) is a field of AI focused on enabling machines to understand, interpret, and generate human language. NLP techniques are used in chatbots, sentiment analysis, document summarization, and question-answering systems.
+Mental well-being can be supported through healthy habits such as regular physical activity, maintaining social connections, adequate sleep, and stress management techniques like mindfulness or relaxation exercises.
 
-Modern AI systems are often deployed as part of larger software pipelines. These pipelines include data ingestion, preprocessing, model inference, post-processing, and monitoring. In production environments, AI systems must be designed with considerations for latency, cost, scalability, and safety.
-
-One common approach to improving AI reliability is Retrieval-Augmented Generation (RAG). RAG systems retrieve relevant documents from a knowledge base using vector similarity search and then use that retrieved context to guide language model generation. This helps reduce hallucinations and improves factual accuracy.
-
-AI systems also introduce new challenges related to ethics, bias, and privacy. Responsible AI practices include ensuring transparency, protecting user data, and avoiding harmful or misleading outputs. As AI adoption grows, these considerations become increasingly important in real-world applications.
+This information is intended for general awareness only and is not a substitute for professional medical advice. Individuals experiencing persistent or severe symptoms should consider consulting a qualified healthcare or mental health professional.

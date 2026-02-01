@@ -4,7 +4,7 @@ import { similaritySearch } from "../services/vectorStore.js";
 import { buildRagPrompt } from "../services/promptBuilder.js";
 import { callLLM } from "../services/llm.js";
 import { decidePipeline } from "../services/agent.js";
-
+import { postProcess } from "../utils/guardrails.js";
 
 const router = express.Router();
 
@@ -49,11 +49,11 @@ router.post("/ask", async (req, res) => {
     // 4. Call LLM
     const answer = await callLLM(prompt);
 
+    const processed = postProcess(answer);
+
     res.json({
-        answer,
-        sources: retrievedChunks.map(c => ({
-            score: c.score
-        }))
+        answer: processed.message,
+        pipeline: "rag"
     });
 });
 
