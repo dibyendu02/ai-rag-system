@@ -1,10 +1,13 @@
 import "dotenv/config";
 import express from "express";
 import { callLLM } from "./services/llm.js";
+import ingestRoute from "./routes/ingest.js";
 
 
 const app = express();
 app.use(express.json());
+
+app.use("/api", ingestRoute);
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
