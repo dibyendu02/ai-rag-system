@@ -1,5 +1,8 @@
 import express from "express";
 import { chunkText } from "../services/chunker.js";
+import { embedText } from "../services/embeddings.js";
+import { addEmbedding } from "../services/vectorStore.js";
+
 
 const router = express.Router();
 
@@ -15,11 +18,17 @@ router.post("/ingest", async (req, res) => {
 
   const chunks = chunkText(documentText);
 
-  res.json({
-    message: "Document ingested",
-    totalChunks: chunks.length,
-    sampleChunk: chunks[0]
-  });
+  for (const chunk of chunks) {
+    const embedding = await embedText(chunk);
+    addEmbedding({ text: chunk, embedding });
+  }
+
+
+    res.json({
+    message: "Document ingested & embedded",
+    totalChunks: chunks.length
+    });
+
 });
 
 export default router;
