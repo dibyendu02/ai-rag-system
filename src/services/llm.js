@@ -1,13 +1,13 @@
-// ...existing code...
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import "dotenv/config";
+import { GoogleGenAI } from "@google/genai";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 export async function callLLM(prompt) {
-  const model = genAI.getGenerativeModel({
+  const result = await ai.models.generateContent({
     model: "gemini-2.5-flash",
+    contents: prompt
   });
 
-  const result = await model.generateContent(prompt);
-  return result.response.text();
+  return result.text;
 }

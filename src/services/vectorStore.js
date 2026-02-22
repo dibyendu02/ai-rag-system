@@ -1,19 +1,27 @@
-import { cosineSimilarity } from "../utils/similarity.js";
+import namespace from "./pinecone.js";
+import crypto from "crypto";
 
-const store = [];
-
-export function addEmbedding({ text, embedding }) {
-  store.push({ text, embedding });
-  console.log("Stored embedding. Total vectors:", store.length);
+export async function addEmbedding({ text, embedding }) {
+  await namespace.upsert({
+    records: [
+      {
+        id: crypto.randomUUID(),
+        values: embedding,
+        metadata: { text }
+      }
+    ]
+  });
 }
 
-export function similaritySearch(queryEmbedding, topK = 3) {
-    console.log("Vector store size:", store.length);
-  return store
-    .map(item => ({
-      text: item.text,
-      score: cosineSimilarity(queryEmbedding, item.embedding)
-    }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, topK);
+export async function similaritySearch(queryEmbedding, topK = 3) {
+  const result = await namespace.query({
+    vector: queryEmbedding,
+    topK,
+    includeMetadata: true
+  });
+
+  return result.matches.map(match => ({
+    text: match.metadata.text,
+    score: match.score
+  }));
 }

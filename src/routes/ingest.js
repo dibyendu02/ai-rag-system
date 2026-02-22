@@ -28,7 +28,11 @@ router.post("/ingest-file", async (req, res) => {
 
     for (const chunk of chunks) {
       const embedding = await embedText(chunk);
-      addEmbedding({ text: chunk, embedding });
+
+      console.log("Chunk:", chunk);
+      console.log("Embedding:", embedding);
+      
+      await addEmbedding({ text: chunk, embedding });
     }
 
     res.json({
@@ -55,7 +59,7 @@ router.post("/ingest", async (req, res) => {
 
   for (const chunk of chunks) {
     const embedding = await embedText(chunk);
-    addEmbedding({ text: chunk, embedding });
+    await addEmbedding({ text: chunk, embedding });
   }
 
 

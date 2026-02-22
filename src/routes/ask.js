@@ -21,7 +21,11 @@ router.post("/ask", async (req, res) => {
     const queryEmbedding = await embedText(question);
 
     // 2. Retrieve relevant chunks
-    const retrievedChunks = similaritySearch(queryEmbedding, 3);
+    const retrievedChunks = await similaritySearch(queryEmbedding, 3);
+
+    console.log("Retrieved Chunks:", retrievedChunks);
+    
+    // 2.a Decide pipeline
     const decision = decidePipeline(retrievedChunks);
     if (decision === "DIRECT") {
 
@@ -35,12 +39,6 @@ router.post("/ask", async (req, res) => {
         `;
         const answer = await callLLM(directPrompt);
         return res.json({ answer, pipeline: "direct" });
-    }
-
-    if (retrievedChunks.length === 0) {
-        return res.json({
-            answer: "I don't have enough information to answer that."
-        });
     }
 
     // 3. Build RAG prompt

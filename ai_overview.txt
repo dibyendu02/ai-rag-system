@@ -1,11 +1,117 @@
-Mental health refers to a person’s emotional, psychological, and social well-being. It affects how individuals think, feel, act, and handle stress. Common mental health challenges include stress, anxiety, and low mood, which many people experience at different points in life.
+Applied Artificial Intelligence Systems in Production
 
-Stress is a natural response to challenging situations and can be triggered by work pressure, financial concerns, or personal relationships. Short-term stress can be manageable, but long-term or chronic stress may negatively affect sleep, concentration, and overall well-being.
+Applied artificial intelligence systems differ from research systems in one critical way: they must operate reliably within deterministic software environments while using probabilistic models internally. In research settings, model accuracy and benchmark performance are primary concerns. In production environments, however, system reliability, latency, cost control, and safety constraints are equally important.
 
-Anxiety involves persistent feelings of worry, nervousness, or fear that may interfere with daily activities. Symptoms of anxiety can include restlessness, rapid heartbeat, difficulty concentrating, and muscle tension. Occasional anxiety is normal, but persistent anxiety may require professional support.
+Modern applied AI systems typically rely on large language models (LLMs) as a reasoning engine. These models are pre-trained neural networks capable of understanding and generating natural language. However, LLMs are inherently probabilistic, meaning that the same input can produce slightly different outputs depending on sampling parameters such as temperature.
 
-Low mood or sadness can occur due to life events such as loss, failure, or disappointment. While temporary sadness is common, prolonged low mood may affect motivation, energy levels, and interest in daily activities.
+Retrieval-Augmented Generation (RAG)
 
-Mental well-being can be supported through healthy habits such as regular physical activity, maintaining social connections, adequate sleep, and stress management techniques like mindfulness or relaxation exercises.
+Retrieval-Augmented Generation is a technique used to ground language model responses in external data. Instead of relying purely on the model’s internal knowledge, the system retrieves relevant documents from a knowledge base and injects them into the prompt at runtime.
 
-This information is intended for general awareness only and is not a substitute for professional medical advice. Individuals experiencing persistent or severe symptoms should consider consulting a qualified healthcare or mental health professional.
+A standard RAG pipeline consists of two phases:
+
+Ingestion Phase
+
+Document parsing
+
+Semantic chunking
+
+Embedding generation
+
+Vector storage
+
+Query Phase
+
+Query embedding
+
+Vector similarity search
+
+Top-k retrieval
+
+Context injection into prompt
+
+LLM generation
+
+RAG improves factual accuracy and traceability because retrieved documents can be logged and audited. However, poor chunking or low similarity thresholds can cause context pollution, leading to hallucinated answers.
+
+Vector Databases
+
+Vector databases are optimized for high-dimensional similarity search. Unlike traditional SQL databases that rely on keyword matching, vector databases store embeddings—numerical representations of text—and use approximate nearest neighbor (ANN) algorithms to perform efficient similarity searches.
+
+Popular vector databases include Chroma, Pinecone, Weaviate, and Milvus. Embedded databases like Chroma are useful for local development, while managed solutions like Pinecone are preferred for production-scale deployments with millions of vectors.
+
+Cosine similarity is commonly used to compare embeddings because it measures directional similarity rather than magnitude, making it effective for semantic comparisons.
+
+Semantic Chunking
+
+Chunking determines retrieval quality. If chunks are too small, they may lose semantic coherence. If they are too large, they may include unrelated information, increasing token usage and context pollution. Semantic chunking involves splitting documents along natural boundaries such as paragraphs or topic transitions before applying token size limits.
+
+Chunk overlap can also improve retrieval performance by preserving context across boundaries.
+
+AI Agents and Orchestration
+
+An AI agent is a system that makes decisions about which actions to perform based on model outputs and environmental signals. In production systems, unconstrained agents can introduce unpredictability and cost overruns. Therefore, many applied AI systems use constrained agents that route queries between predefined pipelines.
+
+For example, a routing agent may decide whether to use a RAG pipeline or call a language model directly. This decision may be based on similarity thresholds, classification models, or confidence metrics.
+
+Frameworks such as LangChain and LangGraph provide orchestration layers for building AI agents. LangGraph, in particular, allows developers to model AI workflows as explicit state machines, improving observability and control.
+
+Fine-Tuning and LoRA
+
+Fine-tuning involves updating a pre-trained model’s weights using domain-specific data. While fine-tuning can improve performance in specialized tasks, it increases operational complexity and maintenance cost.
+
+LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning technique that freezes the base model and trains small adapter layers instead. This reduces computational cost while allowing behavioral adaptation.
+
+Fine-tuning is most useful when consistent behavior changes are required, such as structured output formatting or domain tone adaptation. However, for frequently changing knowledge bases, RAG is often preferred because it allows data updates without retraining the model.
+
+Observability and Debugging
+
+Production AI systems require observability. Logs should capture:
+
+User input
+
+Retrieved context
+
+Similarity scores
+
+Final prompt
+
+Model output
+
+When incorrect answers occur, debugging should follow a structured process:
+
+Inspect retrieval results.
+
+Evaluate chunking quality.
+
+Review prompt construction.
+
+Analyze model behavior.
+
+Most hallucination issues stem from retrieval or prompt errors rather than model limitations.
+
+Latency and Cost Optimization
+
+LLM inference is typically the most expensive part of the system. Cost optimization strategies include:
+
+Limiting top-k retrieval
+
+Reducing prompt size
+
+Caching embeddings
+
+Skipping retrieval for low-similarity queries
+
+Controlling output length
+
+As traffic increases, scaling strategies include separating ingestion services from query services and moving from embedded vector databases to managed distributed systems.
+
+Safety and Guardrails
+
+LLM outputs should always be treated as untrusted input. Guardrails must be implemented at the system level rather than relying solely on prompt instructions. For sensitive domains such as healthcare or finance, systems should block direct diagnosis or prescriptive advice and provide safe fallback messaging.
+
+Determinism vs Probabilistic Behavior
+
+The core challenge of applied AI engineering is designing deterministic systems around probabilistic models. Engineers must enforce boundaries, validate outputs, and ensure predictable system behavior even when model responses vary.
+
+In summary, applied AI engineering is not only about building intelligent models but about designing reliable systems that integrate those models safely, efficiently, and transparently.
